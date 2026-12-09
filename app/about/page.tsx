@@ -23,11 +23,13 @@ export default function About() {
           </section>
         ))}
       </div>
-      <section className="section on-navy">
+      <section className="section">
         <div className="wrap">
+        <div className="on-navy overflow-hidden rounded-[28px] p-8 pb-12 shadow-2xl shadow-[#0a1730]/20 md:p-14">
           <p className="eyebrow">Clinic environment</p><h2 className="h2 mt-3">Warm light, quiet rooms</h2>
           <Curtain className="soft mt-10"><Photo name="suite" alt="Treatment suite at dusk" sizes="100vw" natural /></Curtain>
           <Parallax distance={25} className="relative ml-auto w-3/5 md:-mt-24 md:mr-8 md:w-1/3"><Photo name="towels" alt="Orchids, candles and towels" className="soft mt-4 aspect-[3/2] border-4 border-(--navy)" /></Parallax>
+        </div>
         </div>
       </section>
       <section className="section">

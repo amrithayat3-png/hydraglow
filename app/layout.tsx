@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ScrollBar } from "@/components/Motion";
+import { WaterBackdrop } from "@/components/Water";
 
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-serif" });
 const sans = Manrope({ subsets: ["latin"], variable: "--font-sans" });
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-scroll-behavior="smooth" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <div className="loader" aria-hidden="true"><span className="serif text-4xl">HydraGlow</span></div>
+        <WaterBackdrop />
         <ScrollBar />
         <Navbar />
         <main>{children}</main>

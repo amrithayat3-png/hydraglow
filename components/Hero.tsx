@@ -13,7 +13,7 @@ const chips = [
 
 export default function Hero() {
   return (
-    <section className="on-navy relative overflow-hidden">
+    <section className="on-navy fade-bottom relative overflow-hidden">
       <div className="relative lg:h-[clamp(580px,calc(100svh-5rem),56.25vw)]">
         <motion.div className="lg:absolute lg:inset-0" initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.8, delay: 1.2 }}>
           <Photo name="hero" alt="Client relaxing during a HydraFacial treatment" priority sizes="100vw" className="aspect-[4/3] w-full lg:aspect-auto lg:h-full lg:[&_img]:!object-[center_20%]" />

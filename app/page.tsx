@@ -50,9 +50,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section on-navy relative overflow-hidden">
+      <section className="section">
+        <div className="wrap">
+        <div className="on-navy relative isolate overflow-hidden rounded-[28px] p-8 shadow-2xl shadow-[#0a1730]/20 md:p-14">
         <div className="orb right-0 bottom-0 h-96 w-96 bg-[#3d6aa8]/30" />
-        <div className="wrap relative">
+        <div className="relative">
           <Reveal><p className="eyebrow">Benefits of HydraFacial</p><h2 className="h2 mt-3 max-w-2xl">Four movements, one fresh face</h2></Reveal>
           <ol className="mt-14 grid gap-px bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
@@ -61,6 +63,8 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+        </div>
         </div>
       </section>
 
@@ -106,8 +110,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="on-navy">
-        <div className="grid lg:grid-cols-2">
+      <section className="section bg-(--beige)">
+        <div className="wrap grid lg:grid-cols-2">
           <Reveal from="left" className="self-center p-10 md:p-16"><Photo name="therapist" alt="Therapist in a navy tunic beside a rainy window" className="soft mx-auto w-full max-w-md" natural /></Reveal>
           <Reveal from="right" className="self-center p-8 md:p-20">
             <p className="eyebrow">Professional expertise</p><h2 className="h2 mt-3">Your skin, our expertise</h2>

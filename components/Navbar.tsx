@@ -10,6 +10,8 @@ import { nav } from "@/lib/data";
 export default function Navbar() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [hover, setHover] = useState<string | null>(null);
+  const current = hover ?? nav.find((n) => n.href === path)?.href ?? null;
 
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
@@ -23,14 +25,19 @@ export default function Navbar() {
     <header className="on-navy sticky top-0 z-50 border-b border-white/10">
       <div className="wrap flex h-20 items-center justify-between">
         <Link href="/" aria-label="HydraGlow home"><Logo /></Link>
-        <nav aria-label="Main" className="hidden items-center gap-8 text-sm lg:flex">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined} className="relative py-2">
-              {n.label}
-              {path === n.href && <motion.span layoutId="nav-line" className="absolute inset-x-0 -bottom-0.5 h-px bg-(--gold)" />}
-            </Link>
-          ))}
-          <Link href="/contact#book" className="btn !py-3">Book now</Link>
+        <nav aria-label="Main" className="hidden items-center gap-5 text-sm lg:flex">
+          <div className="relative flex rounded-full border border-white/15 bg-white/10 p-1 backdrop-blur-md" onMouseLeave={() => setHover(null)}>
+            {nav.map((n) => (
+              <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined}
+                onMouseEnter={() => setHover(n.href)} onFocus={() => setHover(n.href)} onBlur={() => setHover(null)}
+                className="relative z-10 rounded-full px-4 py-2">
+                {current === n.href && <motion.span layoutId="pill-glide" className="absolute inset-0 -z-10 rounded-full bg-white/15" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                {current === n.href && <motion.span layoutId="pill-drop" className="absolute bottom-0.5 left-[calc(50%-3px)] h-1.5 w-1.5 rounded-full bg-(--gold)" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                {n.label}
+              </Link>
+            ))}
+          </div>
+          <span className="ripple-wrap"><Link href="/contact#book" className="btn btn-shine !py-3">Book now</Link></span>
         </nav>
         <button className="p-2 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>
           {open ? <X /> : <Menu />}
