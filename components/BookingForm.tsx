@@ -23,8 +23,8 @@ function validate(v: Values) {
   return e;
 }
 
-export default function BookingForm({ initial = "" }: { initial?: string }) {
-  const start: Values = { treatment: treatments.some((t) => t.slug === initial) ? initial : "", date: "", time: "", name: "", phone: "", message: "" };
+export default function BookingForm({ initial = "", initialDate = "" }: { initial?: string; initialDate?: string }) {
+  const start: Values = { treatment: treatments.some((t) => t.slug === initial) ? initial : "", date: /^\d{4}-\d{2}-\d{2}$/.test(initialDate) ? initialDate : "", time: "", name: "", phone: "", message: "" };
   const [v, setV] = useState<Values>(start);
   const [errors, setErrors] = useState<ReturnType<typeof validate>>({});
   const [done, setDone] = useState(false);

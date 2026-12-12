@@ -8,15 +8,15 @@ import { site, whatsappLink } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Contact and Booking", description: "Request an appointment (demo), message on WhatsApp and see opening hours." };
 
-export default async function Contact({ searchParams }: { searchParams: Promise<{ treatment?: string }> }) {
-  const { treatment } = await searchParams;
+export default async function Contact({ searchParams }: { searchParams: Promise<{ treatment?: string; date?: string }> }) {
+  const { treatment, date } = await searchParams;
   return (
     <>
       <PageHead eyebrow="Contact and booking" title="Choose your moment" text="Pick a treatment, date and time. This demo does not create real bookings." />
       <div className="wrap section grid gap-16 lg:grid-cols-[1.5fr_1fr]">
         <section id="book" className="scroll-mt-28">
           <h2 className="mb-8 text-4xl">Appointment request</h2>
-          <BookingForm key={treatment ?? "none"} initial={treatment} />
+          <BookingForm key={`${treatment ?? "none"}-${date ?? ""}`} initial={treatment} initialDate={date} />
         </section>
         <aside className="grid content-start gap-6">
           <Photo name="towels" alt="Folded towels, orchid and candle" className="soft" natural />
@@ -29,7 +29,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
           </div>
         </aside>
       </div>
-      <section className="section bg-white">
+      <section className="section">
         <div className="wrap grid gap-10 md:grid-cols-2">
           <div><p className="eyebrow">General enquiry</p><h2 className="h2 mt-3">Ask us anything</h2></div>
           <ContactForm />

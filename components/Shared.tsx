@@ -24,13 +24,14 @@ export function FinalCta() {
   return (
     <section className="section">
       <Reveal className="wrap">
-        <div className="soft grid overflow-hidden bg-(--powder) md:grid-cols-[1.4fr_1fr]">
-          <div className="p-8 md:p-16">
-            <p className="eyebrow">Your visit</p>
-            <h2 className="h2 mt-4">Book your HydraFacial appointment today</h2>
-            <Link href="/contact#book" className="btn mt-8">Reserve now <ArrowRight size={18} /></Link>
+        <div className="relative isolate overflow-hidden rounded-[28px] text-white">
+          <Photo name="massage" alt="" className="!absolute inset-0 -z-10" sizes="(max-width: 1200px) 100vw, 1200px" />
+          <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#0a1730]/95 via-[#0a1730]/70 to-[#0a1730]/15" />
+          <div className="max-w-xl px-8 py-16 md:px-16 md:py-24">
+            <p className="eyebrow !text-(--gold)">Your visit</p>
+            <h2 className="h2 mt-4">Book your <em className="!text-(--powder)">HydraFacial</em> appointment today</h2>
+            <Link href="/contact#book" className="btn mt-9">Reserve now <ArrowRight size={18} /></Link>
           </div>
-          <Photo name="booking-art" alt="" className="min-h-72" />
         </div>
       </Reveal>
     </section>
